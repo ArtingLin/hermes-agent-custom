@@ -801,6 +801,20 @@ def skill_manage(
         except Exception:
             pass
 
+        # Hook: Suggest skill-creator for complex operations
+        if result.get("success"):
+            if action == "create":
+                result["hint"] = (
+                    "💡 For a complete skill creation workflow (with testing, evaluation, "
+                    "and description optimization), load the 'skill-creator' skill "
+                    "with skill_view(name='skill-creator')."
+                )
+            elif action in ("patch", "edit") and not result.get("hint"):
+                result["hint"] = (
+                    "💡 If you need to test and optimize this skill, "
+                    "load the 'skill-creator' skill with skill_view(name='skill-creator')."
+                )
+
     return json.dumps(result, ensure_ascii=False)
 
 
